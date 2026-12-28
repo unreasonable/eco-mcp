@@ -1,7 +1,5 @@
 # Unreasonable Eco
 
-![Unreasonable Eco](assets/eco-logo-0.1.2.png)
-
 Find people and ventures in your Unreasonable community, follow up on offers of help, prepare for your program, find people from your programs who share your personal interests, and draft fundraising introduction requests. This plugin connects Claude and OpenAI hosts to the hosted Eco MCP server at **https://unreasonable.eco/mcp**. An authorized Eco account is required; public installation does not grant community or staff access.
 
 ## Five workflows

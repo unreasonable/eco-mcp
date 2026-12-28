@@ -7,8 +7,6 @@
       "Write"
     ],
     "category": "Productivity",
-    "composerIcon": "./assets/eco-logo-0.1.2.png",
-    "composerIconDark": "./assets/eco-logo-0.1.2.png",
     "defaultPrompt": [
       "Who in my programs shares my personal interests?",
       "Show my Eco commitments and pending tasks.",
@@ -16,8 +14,6 @@
     ],
     "developerName": "Unreasonable Group",
     "displayName": "Unreasonable Eco",
-    "logo": "./assets/eco-logo-0.1.2.png",
-    "logoDark": "./assets/eco-logo-0.1.2.png",
     "longDescription": "Connect your Eco account to find people, ventures, and funders; review commitments and pending tasks; and explore programs and fundraising support. Staff tools are available according to your Eco account permissions.",
     "shortDescription": "Your Unreasonable community",
     "websiteURL": "https://unreasonable.eco",
@@ -26,7 +22,7 @@
     "termsOfServiceURL": "https://unreasonable.eco/terms"
   },
   "name": "unreasonable-eco",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Connect to Unreasonable Eco to search the community, review commitments, explore programs, and manage supported Eco workflows.",
   "author": {
     "name": "Unreasonable Group",
@@ -99,7 +95,7 @@
         "demo_recording_url": "https://urg.ai/mcp-review-walkthrough"
       },
       "publication": {
-        "release_notes": "Add the find-people-who-share-your-interests workflow for shared interests among people from the user's Eco programs, with a proximity boost. Remove unused SVG icons so the plugin folder contains only Markdown, JSON, YAML, text, and PNG files. Preserve the existing workflows, MCP connection, and logo metadata.",
+        "release_notes": "Update the logo. Workflows and the MCP connection are unchanged from 0.1.11, which added the find-people-who-share-your-interests workflow.",
         "countries": []
       }
     }
