@@ -84,7 +84,7 @@
         "demo_recording_url": "https://urg.ai/mcp-review-walkthrough"
       },
       "publication": {
-        "release_notes": "Move logo images out of the plugin folder so directory reviews see only Markdown, JSON, YAML, and text files. Workflows and the MCP connection are unchanged from 0.1.11, which added the find-people-who-share-your-interests workflow.",
+        "release_notes": "Update the logo. Workflows and the MCP connection are unchanged from 0.1.11, which added the find-people-who-share-your-interests workflow.",
         "countries": []
       }
     }

@@ -6,7 +6,7 @@ in a plugin that contains them. The logo is added here, to the ZIP only.
 import json
 import sys
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 repository = Path(__file__).resolve().parents[1]
 root = repository / 'plugins/unreasonable-eco'
@@ -19,14 +19,20 @@ LOGO = 'assets/eco-icon.png'
 LOGO_FIELDS = dict.fromkeys(['composerIcon', 'composerIconDark', 'logo', 'logoDark'], f'./{LOGO}')
 
 
-def with_logo(name, text):
-    """Add the logo fields to an OpenAI manifest; return other files unchanged."""
-    if name not in {'plugin.json', '.codex-plugin/plugin.json'}:
-        return text
-    manifest = json.loads(text)
-    manifest['extensions']['com.openai'].get('interface', {}).update(LOGO_FIELDS)
-    manifest.get('interface', {}).update(LOGO_FIELDS)
+def openai_manifest(file, *interface_path):
+    """Return the manifest with logo fields; fail if its interface block moved."""
+    manifest = json.loads(file.read_text(encoding='utf-8'))
+    interface = manifest
+    for key in interface_path:
+        interface = interface[key]
+    interface.update(LOGO_FIELDS)
     return json.dumps(manifest, indent=2, ensure_ascii=False) + '\n'
+
+
+manifests = {
+    'plugin.json': ('extensions', 'com.openai', 'interface'),
+    '.codex-plugin/plugin.json': ('interface',),
+}
 
 
 with ZipFile(target, 'w', ZIP_DEFLATED) as archive:
@@ -37,6 +43,12 @@ with ZipFile(target, 'w', ZIP_DEFLATED) as archive:
                 if file.is_symlink():
                     raise SystemExit(f'Symlink not permitted: {file}')
                 name = file.relative_to(root).as_posix()
-                archive.writestr(f'unreasonable-eco/{name}', with_logo(name, file.read_text()))
+                member = f'unreasonable-eco/{name}'
+                if name in manifests:
+                    info = ZipInfo.from_file(file, member)
+                    info.compress_type = ZIP_DEFLATED
+                    archive.writestr(info, openai_manifest(file, *manifests[name]))
+                else:
+                    archive.write(file, member)
     archive.write(repository / 'brand/eco-icon-512.png', f'unreasonable-eco/{LOGO}')
 print(target)
