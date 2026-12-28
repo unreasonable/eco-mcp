@@ -29,10 +29,13 @@ assert len(review['test_cases']['positive']) == 5
 assert len(review['test_cases']['negative']) == 3
 for case in review['test_cases']['positive']:
     assert case['description'] and case['prompt'] and case['tools_triggered'] and case['expected_behavior']
+# Claude's directory refuses text changes in a plugin that contains images, so logos
+# live in brand/ and scripts/package.py adds them to the OpenAI ZIP only.
 for key in ['logo', 'logoDark', 'composerIcon', 'composerIconDark']:
-    value = interface[key]
-    assert value.startswith('./') and (root / value).is_file()
-assert (root / claude['icon']).is_file()
+    assert key not in interface, f'{key}: added by scripts/package.py'
+assert 'icon' not in claude, 'Upload the icon in the Claude portal instead.'
+for name in ['eco-icon.svg', 'eco-icon-512.png', 'eco-icon-1024.png']:
+    assert (repository / 'brand' / name).is_file(), name
 for field in ['documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl']:
     assert claude[field].startswith('https://')
 
@@ -70,7 +73,6 @@ readme = re.sub(r'```.*?```', '', (root / 'README.md').read_text(), flags=re.S)
 assert len(readme.split()) >= 40
 
 TEXT_SUFFIXES = {'.md', '.txt', '.json', '.yaml', '.yml'}
-IMAGE_SUFFIXES = {'.png', '.jpg', '.jpeg', '.gif', '.webp'}
 TEXT_NAMES = {'LICENSE'}
 seen = set()
 assert not (root / 'scripts').exists()
@@ -91,13 +93,12 @@ for path in files:
     assert not re.fullmatch(r'(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?', path.name, re.I)
     if path.is_file():
         assert path.stat().st_size < 256 * 1024, path
-        # Claude's directory refuses other file types from unverified organizations.
-        assert path.suffix.lower() in TEXT_SUFFIXES | IMAGE_SUFFIXES or path.name in TEXT_NAMES, path
+        # Text only: images block automated review of every later text change.
+        assert path.suffix.lower() in TEXT_SUFFIXES or path.name in TEXT_NAMES, path
         data = path.read_bytes()
         assert not data.startswith(b'#!'), path
-        if path.suffix.lower() not in IMAGE_SUFFIXES:
-            assert b'\x00' not in data, path
-            data.decode('utf-8')
+        assert b'\x00' not in data, path
+        data.decode('utf-8')
     if path.suffix == '.json':
         json.loads(path.read_text())
-print('Passed: manifests, transports, five skills, catalogs, assets, docs, and package layout.')
+print('Passed: manifests, transports, five skills, catalogs, brand files, docs, and package layout.')

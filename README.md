@@ -1,6 +1,6 @@
 # Unreasonable Eco
 
-![Unreasonable Eco](plugins/unreasonable-eco/assets/eco-logo-0.1.2.png)
+<img src="brand/eco-icon-512.png" alt="Unreasonable Eco" width="96">
 
 Connect Claude, ChatGPT, Codex, and other MCP clients to your Unreasonable community. Find people and ventures, follow up on offers of help, prepare for your program, find people from your programs who share your personal interests, and draft fundraising introduction requests using your Eco account's permissions.
 
@@ -38,7 +38,7 @@ codex plugin marketplace add unreasonable/eco-mcp
 
 Open the plugin directory in your supported desktop client, choose the **Unreasonable** source, install **Unreasonable Eco**, and connect your Eco account. Marketplace support varies by client; this repository does not imply a public OpenAI Directory listing.
 
-For ChatGPT plugin upload or submission, download the versioned ZIP from [GitHub Releases](https://github.com/unreasonable/eco-mcp/releases). It includes the portable OpenAI manifest, compatibility manifests, five skills, and all logo assets. Use the plugin upload flow available to your account. A custom MCP connection to `https://unreasonable.eco/mcp` provides the tools, but does not by itself install these bundled skills.
+For ChatGPT plugin upload or submission, download the versioned ZIP from [GitHub Releases](https://github.com/unreasonable/eco-mcp/releases). It includes the portable OpenAI manifest, compatibility manifests, five skills, and the logo, which the packaging script adds from `brand/`. Use the plugin upload flow available to your account. A custom MCP connection to `https://unreasonable.eco/mcp` provides the tools, but does not by itself install these bundled skills.
 
 In a host with the skills loaded, invoke `$find-the-right-people`, `$follow-up-on-commitments`, `$prepare-for-your-program`, `$find-people-who-share-your-interests`, or `$request-fundraising-introductions`, or describe the task in plain language.
 
@@ -76,11 +76,11 @@ Read-only discovery does not change records. Some Eco tools can update records w
 
 ## Directory submission
 
-In the Claude submission Source step, select **plugins/unreasonable-eco** as the plugin folder and **main** as the branch (or a version tag). Re-validate after changing the folder or updating the commit. The repository root contains marketplace catalogs, maintainer tooling, and agent discovery documentation; it is not the installable plugin.
+In the Claude submission Source step, select **plugins/unreasonable-eco** as the plugin folder and **main** as the branch (or a version tag). Re-validate after changing the folder or updating the commit. The repository root contains marketplace catalogs, maintainer tooling, and agent discovery documentation; it is not the installable plugin. Upload `brand/eco-icon-1024.png` as the icon on the portal's Listing tab; the plugin folder has no icon.
 
 ## Development and validation
 
-See [compatibility and release checks](docs/compatibility.md). Keep the version, identity, and logo references synchronized across all three manifests. Inside the plugin folder, the portable `mcp.json` uses `streamable-http`; Claude's `.mcp.json` uses `http` for the same transport. Neither file should contain credentials.
+See [compatibility and release checks](docs/compatibility.md). Keep the version and identity synchronized across all three manifests. Keep images out of the plugin folder: logos live in `brand/`, and `scripts/package.py` adds them to the OpenAI ZIP. Inside the plugin folder, the portable `mcp.json` uses `streamable-http`; Claude's `.mcp.json` uses `http` for the same transport. Neither file should contain credentials.
 
 ```sh
 python3 -m pip install PyYAML==6.0.3
